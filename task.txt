@@ -1,0 +1,37 @@
+Musician(
+  id PK,
+  name,
+  street,
+  city,
+  phone
+)
+
+Instrument(
+  name PK,
+  key
+)
+
+Album(
+  album_id PK,
+  title,
+  copyright_date,
+  producer_id FK → Musician(id)
+)
+
+Song(
+  title PK,
+  author,
+  album_id FK → Album(album_id)
+)
+
+Plays(
+  musician_id FK → Musician(id),
+  instrument_name FK → Instrument(name),
+  PK(musician_id, instrument_name)
+)
+
+Performs(
+  musician_id FK → Musician(id),
+  song_title FK → Song(title),
+  PK(musician_id, song_title)
+)
